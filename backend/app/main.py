@@ -11,7 +11,7 @@ from app.database import engine
 from app.models import Base
 from app.routes import ai, inventory, dashboard
 
-# Configure logging FIRST — before anything that logs
+# Configure logging before anything that logs
 logging.basicConfig(
     level=logging.INFO,
     format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
@@ -39,7 +39,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
-# ── Register routers (ONE time each) ─────────────────────────────────────────
+# Register routers
 # All product CRUD + bulk + low-stock + stats live in inventory.router
 # All dashboard analytics live in dashboard.router
 # All AI endpoints live in ai.router
@@ -48,7 +48,7 @@ app.include_router(dashboard.router)
 app.include_router(ai.router)
 
 
-# ── Health check ──────────────────────────────────────────────────────────────
+# Health check
 @app.get("/health", tags=["Health"])
 async def health_check():
     """Health check endpoint to verify API is running."""

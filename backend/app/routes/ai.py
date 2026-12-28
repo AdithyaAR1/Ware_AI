@@ -12,7 +12,6 @@ import time
 from app import crud
 from app.database import get_db
 from app.models import Product
-# FIX: import path corrected to match the services sub-package
 from app.services.ollama_services import OllamaService, OllamaInventoryAssistant
 from pydantic import BaseModel, Field
 
