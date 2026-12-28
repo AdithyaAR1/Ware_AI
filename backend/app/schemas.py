@@ -48,7 +48,6 @@ class BulkQuantityUpdate(BaseModel):
     updates: List[QuantityUpdate] = Field(..., min_length=1)
 
 
-# ── Added: referenced by inventory.router /bulk/create but was missing ────────
 class BulkProductCreate(BaseModel):
     """Schema for bulk product creation"""
     products: List[ProductCreate] = Field(..., min_length=1)
